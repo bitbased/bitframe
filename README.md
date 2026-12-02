@@ -23,3 +23,7 @@ docs/photos/    photos of printed parts
 [CC0 1.0](LICENSE): public domain. Use, change, print and sell these with no need to credit anyone.
 
 The tile sockets and the cover's back are measured from [Framework's Framework Desktop CAD](https://github.com/FrameworkComputer/Framework-Desktop), which Framework publishes under CC BY 4.0. If you redistribute those parts of the geometry, credit Framework.
+
+## AI disclosure
+
+These designs were made with AI assistance. The OpenSCAD models, fit checks, renders and documentation were written with Claude Opus 5.5 (Anthropic) through Claude Code, working from my direction, measurements and test prints. The printed parts were checked by hand on real hardware.
