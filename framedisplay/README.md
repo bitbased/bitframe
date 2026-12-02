@@ -26,7 +26,7 @@ What you need to buy is in [BOM.md](BOM.md).
   - `nuts` versions (`c625_fan_nut`): each post has a snap-in slot for a captive M3 nut. This is the version that's been printed and tested.
   - `screws` versions (`c625_fan_screws` only): the screws self-tap into a 2.6 mm pilot instead.
 - **Magnets (optional):** pockets for **10 × 5 × 2 mm block magnets** where the stock cover has its magnets (`c625_magnets`). Retail magnets this size are weaker than Framework's, so they help locate the cover but don't hold it on alone. Glue them flush with the back. `c625_bottom_magnets = false` leaves out the bottom pair.
-- **Power button:** a boss on the back takes an M2 screw, self-tapping into a 1.9 mm pilot (`c625_btn_screw`), so the button can't fall out.
+- **Power button:** a boss on the back holds the power button with the screw from the stock cover. Drive it into the 1.9 mm pilot with a bit of force and it cuts its own thread (`c625_btn_screw`).
 - **Flat back** (`c625_flat_back`): fills the back flat, apart from the magnet pockets, the button and the ribbon channel, for printing back-down.
 
 ### STLs

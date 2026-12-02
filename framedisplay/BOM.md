@@ -14,7 +14,6 @@ Prices are approximate and links were last checked in November 2026. Check stock
 |---|---|---|---|---|
 | M3 × 8 mm screws | 4 | any | — | Heads up to 5.6 mm across, to fit the fan blank's counterbores |
 | M3 hex nuts | 4 | any | — | Snap into the cover's posts (the `nuts` versions) |
-| M2 self-tapping screw | 1 | any | — | Holds the power button in its boss |
 
 ## Cables
 
