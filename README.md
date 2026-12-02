@@ -2,12 +2,26 @@
 
 3D-printable modifications and accessories for the [Framework Desktop](https://frame.work/desktop), designed in OpenSCAD.
 
-| | |
-|---|---|
-| [**framebox**](framebox/): a snap-together storage box for Framework tiles and expansion cards. Its faces carry real tile sockets, and boxes stack. | [![framebox](docs/images/framebox-stack-3x3.png)](framebox/) |
-| [**framedisplay**](framedisplay/): a replacement front cover with a 6.25" HDMI touch display built in, plus a fan blank that holds it on from inside the case. | [![framedisplay](docs/images/framedisplay-cover-angle.png)](framedisplay/) |
+## framebox
 
-Each folder has the OpenSCAD source, ready-to-print STLs and a README. Open a `.scad` file in [OpenSCAD](https://openscad.org/) and use Window → Customizer to change sizes and options.
+A snap-together storage box for Framework tiles and expansion cards. Its faces carry real Framework tile sockets, so your spare tiles clip onto the outside exactly as they do on the computer. Plates snap on without glue, any plate fits any face, and boxes stack.
+
+![printed framebox boxes holding expansion cards](docs/photos/framebox-printed.jpg)
+
+- Each triple box is 99 × 44 × 44 mm, so boxes sit side by side on a 100 mm grid.
+- Expansion cards stand on their sides, 8 to a box.
+- Stack halves join boxes into a 3 × 3, held together by 3 × 2 mm magnets.
+- Print-ready STLs are attached to each [framebox release](https://github.com/bitbased/bitframe/releases).
+
+**[framebox details →](framebox/)**
+
+## framedisplay
+
+A more involved build: a replacement front cover with a Waveshare 6.25" HDMI touch display built in, held on by screws through the front fan mount, plus a fan blank for inside the case. It needs the display and flat ribbon cables ([BOM](framedisplay/BOM.md)).
+
+<img src="docs/photos/framedisplay-installed.jpg" alt="framedisplay cover on a Framework Desktop" width="360">
+
+**[framedisplay details →](framedisplay/)**
 
 ## Layout
 
@@ -15,7 +29,7 @@ Each folder has the OpenSCAD source, ready-to-print STLs and a README. Open a `.
 framebox/       storage box: framebox.scad, stl/, view/
 framedisplay/   display cover: framedisplay.scad, stl/, view/, BOM.md
 docs/images/    renders used in the READMEs
-docs/photos/    photos of printed parts
+docs/photos/    photos of the printed parts
 ```
 
 ## License

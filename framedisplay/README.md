@@ -2,6 +2,8 @@
 
 A replacement front cover for the Framework Desktop that holds a **Waveshare 6.25" 720 × 1560 HDMI touch display**, flush and in portrait, with the ports at the top. Its back is a copy of the stock cover's, so it fits the case the same way. The display is 12 mm thick, so the cover is deeper than the stock one.
 
+<img src="../docs/photos/framedisplay-installed.jpg" alt="the cover on a Framework Desktop" width="400">
+
 ![the cover, front](../docs/images/framedisplay-cover-angle.png)
 
 What you need to buy is in [BOM.md](BOM.md).

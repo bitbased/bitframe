@@ -2,6 +2,8 @@
 
 A snap-together storage box for Framework Desktop tiles and expansion cards. The faces are plates carrying rows of real Framework tile sockets, so stock tiles clip into the outside of the box exactly as they do on the computer.
 
+![printed framebox boxes](../docs/photos/framebox-printed.jpg)
+
 ![framebox, core build](../docs/images/framebox-core.png)
 
 Each triple box is **99 × 44 × 44 mm**, so boxes sit side by side on a 100 mm grid.
