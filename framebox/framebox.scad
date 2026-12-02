@@ -9,7 +9,7 @@
 //         Ribs on the plates' insides drop into grooves in the walls' edges, so loose walls can't lean out.
 // PLATES  One plate design for the front, the top and the back: a row of Framework tiles flush at 28.6 mm pitch
 //         (each a real tile socket, traced from Framework's front cover), or plain (plate_tiles = false). The long
-//         edges are 45° mitres, so the front, top and back plates (and the core's bottom) meet cleanly at the edges.
+//         edges are 45° miters, so the front, top and back plates (and the core's bottom) meet cleanly at the edges.
 //         Box height = depth, so any plate fits any of the three faces. Plates print flat, separate from the core.
 // SNAP    Each plate has four flexible tabs on its inside, two at each end. They sit in CHANNELS in the side walls,
 //         flush with the walls' inner faces (the inside stays smooth), and their bumps snap into recesses below the
@@ -35,14 +35,14 @@ side_wall = 5.8;     // side walls: 2.7 tile recess + 1.5 web + 1.6 snap channel
                      // the same for every wall and the core, so every plate fits every wall)
 end_margin = 0.8;    // plate beyond the side wall's inner face before the first tile (triple = 99.0 mm wide; the tabs sit
                      // in the wall channels and the tiles' side hook slots stay 1.3 mm clear of the wall)
-// Outer edge chamfer: every outside edge of the box. Where two mitred plates meet, their halves form one chamfer.
+// Outer edge chamfer: every outside edge of the box. Where two miterd plates meet, their halves form one chamfer.
 edge_c = 2.0;    // plate beyond the side wall's inner face before the first tile (≥ 1.5: keeps the tabs clear of the hook slots)
 
 /* [Registration] */
 // A rib on each plate's inside near its ends drops into a groove in the side walls' edges: keeps loose side walls
 // (and the core's) from leaning out. Broken round the snap channels.
 rib = [0.8, 0.8];    // width, height
-rib_x = 2.0;         // rib centre, from the plate end (= the side wall's outer face)
+rib_x = 2.0;         // rib center, from the plate end (= the side wall's outer face)
 rib_clear = 0.15;    // groove clearance per side (and below the rib)
 
 /* [Stacking] */
@@ -58,7 +58,7 @@ stack_pin_depth = 2.1;   // a 3 × 2 magnet sits flush (1.1 mm floor under it)
 stack_pin_lead = 0.3;    // 45° chamfer at the socket mouth: clears elephant's foot and starts the magnet straight
 // Sizes on the magnet_test strip (print it joint-face down, like the stack half)
 magnet_test_d = [2.95, 3.0, 3.05, 3.1, 3.15, 3.25];
-stack_pin_off = 8;   // from the centre line, front and back
+stack_pin_off = 8;   // from the center line, front and back
 // Preview only: space between the stacked boxes (0 = assembled; their front plates touch)
 stack_gap = 0;
 
@@ -71,7 +71,7 @@ snap_i = 0.25;
 tab_gap = 0.1;       // tab to the floor of its channel
 pocket_d = 0.5;      // catch recess, below the channel floor
 release = 3.0;       // the channel runs this far past the tab tip: room for a small tool to lever the tab off
-snap_offset = 6;     // tabs at the plate's centre line ± this: clear of the tiles' side hook slots at the centre, and
+snap_offset = 6;     // tabs at the plate's center line ± this: clear of the tiles' side hook slots at the center, and
                      // close enough in that neighbouring plates' channels don't cross at the box corners
 
 /* [Hidden] */
@@ -112,8 +112,8 @@ LEDGE_Z = snap_len - 1.0 - snap_tip;         // recess catch edge, from the plat
 TAB_Y = [P / 2 - snap_offset, P / 2 + snap_offset];   // tab positions across the plate
 
 // ------------------------------------------------------------------ plate (local: x 0..W, y 0..P, z 0..T, outer face up)
-// plate cross-section: outer face, then a half-chamfer, then the 45° mitre (meets the neighbour's half-chamfer)
-module mitre_bar(len, P, t) rotate([90, 0, 90]) linear_extrude(len)
+// plate cross-section: outer face, then a half-chamfer, then the 45° miter (meets the neighbor's half-chamfer)
+module miter_bar(len, P, t) rotate([90, 0, 90]) linear_extrude(len)
     polygon([[edge_c, t], [P - edge_c, t], [P - edge_c / 2, t - edge_c / 2], [P - t, 0], [t, 0], [edge_c / 2, t - edge_c / 2]]);
 // a 45° chamfer prism along y at the left end's outer edge (z = zt), outer face up (+1) or down (−1)
 module end_chamfer(zt, up, len) translate([0, -0.01, 0]) rotate([-90, 0, 0]) linear_extrude(len + 0.02)
@@ -121,9 +121,9 @@ module end_chamfer(zt, up, len) translate([0, -0.01, 0]) rotate([-90, 0, 0]) lin
                    : [[-0.01, -(zt - 0.01)], [edge_c, -(zt - 0.01)], [-0.01, -(zt + edge_c)]]);
 module cell_polys(Pl, x, ytop) translate([x, ytop]) for (q = Pl) polygon(q);
 module plate(tiles = plate_tiles, hooks = true) {
-    ytop = (P + PITCH) / 2;                  // tile row centred across the plate
+    ytop = (P + PITCH) / 2;                  // tile row centered across the plate
     difference() {
-        mitre_bar(W, P, T);
+        miter_bar(W, P, T);
         for (s = [0, 1]) translate([s ? W : 0, 0, 0]) mirror([s, 0, 0]) end_chamfer(T, 1, P);   // ends
         if (tiles) {
             translate([M, ytop - PITCH, T - RECESS]) cube([units * PITCH, PITCH, RECESS + 1]);
@@ -185,9 +185,9 @@ module grooves_local() for (s = [0, 1], g = RIB_SEGS) translate([s ? W : 0, 0, 0
 module core() {
     difference() {
         union() {
-            // bottom: mitred like a plate (front and back edges meet the front and back plates' mitres)
-            mitre_floor();
-            // side walls inside the plates' mitres: y T..P−T, z 0..P−T
+            // bottom: miterd like a plate (front and back edges meet the front and back plates' miters)
+            miter_floor();
+            // side walls inside the plates' miters: y T..P−T, z 0..P−T
             for (x = [0, W - side_wall]) translate([x, T, 0]) cube([side_wall, P - 2 * T, P - T]);
         }
         // the bottom's side edges
@@ -199,8 +199,8 @@ module core() {
     }
 }
 // side wall for the 6-piece build: a square panel inside the four plates, channels + grooves on all four edges.
-// Modelled as the LEFT wall in place; the right wall is the same part turned round. tile = a Framework tile socket
-// centred on its outer face (recess, window, hook slots, 1.5 mm web, and pockets behind the web for the hooks).
+// Modeled as the LEFT wall in place; the right wall is the same part turned around. tile = a Framework tile socket
+// centered on its outer face (recess, window, hook slots, 1.5 mm web, and pockets behind the web for the hooks).
 module into_side(x0, x1) translate([x0, 0, 0]) rotate([90, 0, 90]) linear_extrude(x1 - x0) children();   // 2D (y, z)
 module side_wall(tile = false) difference() {
     translate([0, T, T]) cube([side_wall, P - 2 * T, P - 2 * T]);
@@ -216,7 +216,7 @@ module side_wall(tile = false) difference() {
     at_back() { recesses_local(); grooves_local(); }
     at_bottom() { recesses_local(); grooves_local(); }
 }
-module mitre_floor() rotate([0, 0, 90]) rotate([90, 0, 0]) linear_extrude(W)
+module miter_floor() rotate([0, 0, 90]) rotate([90, 0, 0]) linear_extrude(W)
     polygon([[edge_c, 0], [P - edge_c, 0], [P - edge_c / 2, edge_c / 2], [P - T, T], [T, T], [edge_c / 2, edge_c / 2]]);
 
 // rounded rectangle slab, corner at the origin
@@ -224,14 +224,14 @@ module rrect(w, h, t, r) hull() for (x = [r, w - r], y = [r, h - r]) translate([
 
 // ------------------------------------------------------------------ stacking: two thin halves
 // Stacked boxes sit 2 mm closer than their height (STACK_PITCH = P − edge_c): the tips of the two boxes' front (and
-// back) plate mitres meet, leaving the same small V as every other box edge. Each box gets a STACK HALF where its top
+// back) plate miters meet, leaving the same small V as every other box edge. Each box gets a STACK HALF where its top
 // (or bottom) plate would be, 1 mm thinner than a plate (STACK_T) and flat at the joint: a thin panel, an end block at
-// each end that carries that end's snap tabs and ribs, and a mitre strip along the front and back that backs the
-// front/back plate's mitre up to its tip. Its inner face is where a plate's is, so the snaps are unchanged.
-// Modelled as the LOWER box's half (at_top() local: tabs at z = 0 pointing down, the joint at z = STACK_T); the upper
+// each end that carries that end's snap tabs and ribs, and a miter strip along the front and back that backs the
+// front/back plate's miter up to its tip. Its inner face is where a plate's is, so the snaps are unchanged.
+// Modeled as the LOWER box's half (at_top() local: tabs at z = 0 pointing down, the joint at z = STACK_T); the upper
 // box's is the same part turned over (rotate 180° about x), so the pins/sockets on the joint face line up.
 // (built from plain extrusions, no intersection(), so OpenSCAD's F5 preview draws it cleanly next to other parts)
-STACK_T = T - edge_c / 2;                     // 3.2: the plate's mitre tip
+STACK_T = T - edge_c / 2;                     // 3.2: the plate's miter tip
 STACK_PITCH = P - edge_c;                     // 42: box-to-box in a stack
 STACK_PROFILE = [[edge_c / 2, STACK_T], [P - edge_c / 2, STACK_T], [P - T, 0], [T, 0]];
 STACK_STRIP = [[edge_c / 2, STACK_T], [T, 0], [T, STACK_T]];     // front strip; back = mirrored
@@ -240,7 +240,7 @@ module stack_half(hooks = stack_snap) difference() {
     union() {
         for (x = [0, W - side_wall]) along_x(x, side_wall) polygon(STACK_PROFILE);          // end blocks
         translate([0, T - 0.01, STACK_T - stack_web]) cube([W, P - 2 * T + 0.02, stack_web]);   // panel
-        along_x(0, W) { polygon(STACK_STRIP); translate([P, 0]) mirror([1, 0]) polygon(STACK_STRIP); }   // mitre strips
+        along_x(0, W) { polygon(STACK_STRIP); translate([P, 0]) mirror([1, 0]) polygon(STACK_STRIP); }   // miter strips
         plate_snaps(hooks);
     }
     // the box's vertical corner chamfers continue across the strips (material there only above STACK_T − edge_c)

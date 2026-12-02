@@ -44,10 +44,10 @@ gh release create framebox-v$v --title "framebox $v" --notes "..." /tmp/framebox
 ## How it fits together
 
 - **Plates:** each one carries a row of Framework tiles flush at a 28.6 mm pitch. The tile sockets are traced from Framework's front cover. `plate_tiles = false` gives a plain plate instead.
-- **Mitres:** a plate's long edges are **45° mitres with a 2 mm outer half-chamfer**, and so are the core bottom's front and back edges. Where two pieces meet, the halves form one soft chamfer along the box edge. Plate ends and the bottom's side edges have a plain 2 mm chamfer (`edge_c`).
+- **Miters:** a plate's long edges are **45° miters with a 2 mm outer half-chamfer**, and so are the core bottom's front and back edges. Where two pieces meet, the halves form one soft chamfer along the box edge. Plate ends and the bottom's side edges have a plain 2 mm chamfer (`edge_c`).
 - **Interchangeable:** the box's height equals its depth (`P = 44`), so any plate fits the front, the top, the back or the bottom. Tile plates and plain plates mix freely.
 - **Snaps:** each plate has four flexible tabs on its inside, two at each end. The tabs sit in channels in the side walls, flush with the walls' inner faces, so the inside stays smooth. Their bumps snap into recesses below the channel floor. Each tab is 1.5 mm thick and 5 mm long, runs 1 mm past its bump as a lead-in, and has 0.25 mm of interference. The channels run 3 mm past the tab tips, so a small tool can lever a tab off. Any plate can be glued instead.
-- **Registration:** a rib on each plate's inside near its ends (centred 2 mm in from the outer face) drops into a groove in the walls' edges with 0.15 mm clearance, so loose walls can't lean out.
+- **Registration:** a rib on each plate's inside near its ends (centered 2 mm in from the outer face) drops into a groove in the walls' edges with 0.15 mm clearance, so loose walls can't lean out.
 - **Side walls:** 5.8 mm thick, the same on the core and on loose walls, so every plate fits every wall.
 - **Sizes:** `units = 1–6` tiles wide; the walls and plates always match. The triple's inside is 87.4 × 35.6 × 35.6 mm. Spare tiles lie flat 3 across. Framework expansion cards stand on their sides, 8 to a box.
 
@@ -55,23 +55,23 @@ gh release create framebox-v$v --title "framebox $v" --notes "..." /tmp/framebox
 
 ## Stacking
 
-Boxes stack into a **3 × 3** (three boxes, a 9-tile front) with **stack halves**. Each joint takes two identical halves, one snapped into each box where its top or bottom plate would be. The boxes sit at a 42 mm pitch, so the tips of the front and back plates' mitres meet. Three boxes stacked measure **128 mm** tall, on a 99 × 44 mm footprint.
+Boxes stack into a **3 × 3** (three boxes, a 9-tile front) with **stack halves**. Each joint takes two identical halves, one snapped into each box where its top or bottom plate would be. The boxes sit at a 42 mm pitch, so the tips of the front and back plates' miters meet. Three boxes stacked measure **128 mm** tall, on a 99 × 44 mm footprint.
 
 ![a 3 × 3 stack](../docs/images/framebox-stack-3x3.png)
 ![one stack join, pulled apart](../docs/images/framebox-stack-join.png)
 
-- **Shape:** 3.2 mm thick (a plate minus 1 mm) and flat at the joint. A 1.2 mm panel (`stack_web`) spans the box. A 5.8 mm block at each end carries that end's snap tabs and ribs. A strip along the front and back backs the plates' mitres up to their tips.
+- **Shape:** 3.2 mm thick (a plate minus 1 mm) and flat at the joint. A 1.2 mm panel (`stack_web`) spans the box. A 5.8 mm block at each end carries that end's snap tabs and ribs. A strip along the front and back backs the plates' miters up to their tips.
 - **Magnets:** four Ø3.05 × 2.1 mm sockets on each half's joint face take **3 × 2 mm round magnets**, pressed in flush. When one half is turned over to meet another, the sockets line up and the magnets meet face to face. Set every magnet with the same pole facing out, and the turned-over half will meet opposite poles. Use a vise or a flat block to press them in; they chip if hammered.
-- **Magnet fit:** small printed holes come out slightly undersize, which is what makes 3.05 grip. Print `framebox-magnet-test` first (sockets 2.95–3.25, labelled). Set `stack_pin_d` to the tightest size that still seats flush. 3.25 is a loose fit for glue.
+- **Magnet fit:** small printed holes come out slightly undersize, which is what makes 3.05 grip. Print `framebox-magnet-test` first (sockets 2.95–3.25, labeled). Set `stack_pin_d` to the tightest size that still seats flush. 3.25 is a loose fit for glue.
 - **Snap or rest:** `stack_snap = false` drops the hooks, so the tabs only locate and a box lifts off freely.
-- **As a face:** a stack half also works in place of any plate on a single box. It sits 1 mm back, framed by the neighbouring plates' mitres, and its magnets can hold the box to steel.
+- **As a face:** a stack half also works in place of any plate on a single box. It sits 1 mm back, framed by the neighbouring plates' miters, and its magnets can hold the box to steel.
 
 ![a stack half used as the front](../docs/images/framebox-half-as-face.png)
 ![magnet test strip](../docs/images/framebox-magnet-test.png)
 
 ## Printing
 
-PETG is a good fit: it flexes enough for the snaps. Carbon-fibre PETG is stiffer and can snap the tabs, so keep it for parts without tabs, such as the core and side walls. PLA works but its tabs are more brittle.
+PETG is a good fit: it flexes enough for the snaps. Carbon-fiber PETG is stiffer and can snap the tabs, so keep it for parts without tabs, such as the core and side walls. PLA works but its tabs are more brittle.
 
 - **Core:** upright, no supports.
 - **Side walls:** outer face down. The tile version's recess is on the bed side, like the plates.

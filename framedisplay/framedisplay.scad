@@ -9,7 +9,7 @@
 // seen from the front, X right, Y DOWN the cover is mapped to -Y in model space.
 
 /* [Part] */
-part = "fw625_cover"; // [fan_blank:Fan blanking panel — inside the case, where the front fan would sit (washer + air block), fw625_cover:Waveshare 6.25in printed cover — exact stock back (print), rack_panel:10in rack panel — one piece (print), rack_wood:10in rack panel — wood centre (Z1), rack_ear:10in rack panel — ear plate (print L; mirror for R), rack_carrier:10in rack — snap build: bolted carrier, rack_face:10in rack — snap build: magnetic face, cover:Full-face cover — one piece (print), cover_face:Full-face cover — wood/veneer FACE (Z1), cover_back:Full-face cover — printed BACKER (clips/magnets/chin), module:Tile module — one piece, module_face:Tile module — wood/veneer FACE, module_back:Tile module — printed BACKER with hooks, tile_test:Single test tile (fit check), cover_test:Cover corner test (magnets + window)]
+part = "fw625_cover"; // [fan_blank:Fan blanking panel — inside the case, where the front fan would sit (washer + air block), fw625_cover:Waveshare 6.25in printed cover — exact stock back (print), rack_panel:10in rack panel — one piece (print), rack_wood:10in rack panel — wood center (Z1), rack_ear:10in rack panel — ear plate (print L; mirror for R), rack_carrier:10in rack — snap build: bolted carrier, rack_face:10in rack — snap build: magnetic face, cover:Full-face cover — one piece (print), cover_face:Full-face cover — wood/veneer FACE (Z1), cover_back:Full-face cover — printed BACKER (clips/magnets/chin), module:Tile module — one piece, module_face:Tile module — wood/veneer FACE, module_back:Tile module — printed BACKER with hooks, tile_test:Single test tile (fit check), cover_test:Cover corner test (magnets + window)]
 
 /* [Display] */
 display = "ws55amoled"; // [ws55amoled:Waveshare 5.5in AMOLED HDMI 1080x1920, ws625:Waveshare 6.25in 720x1560 bonded HDMI, bar686:6.86in 480x1280 bar (HDMI driver on FPC), ws79:Waveshare 7.9in 400x1280 HDMI (hits power button!), ws7c:Waveshare 7in 1024x600 HDMI touch (rack), ws5h:5in 800x480 HDMI touch (rack), amoled55bare:Bare 5.5in AMOLED + HDMI-MIPI board, epd426:Waveshare 4.26in e-paper 800x480, epd579:Waveshare 5.79in e-paper 792x272, m5papers3:M5Stack PaperS3 4.7in e-paper (ESP32), epd42:Waveshare 4.2in e-paper 400x300, epd29:Waveshare 2.9in e-paper 296x128, epd29t:Good Display 2.9in touch e-paper GDEY029T94-T01, epd213:Waveshare 2.13in e-paper 250x122, lcd19:Waveshare 1.9in LCD 170x320, bar225:2.25in 76x284 bar LCD, turing35:Turing 3.5in USB screen, ws35hdmi:Waveshare 3.5in HDMI 480x320 resistive touch, ws4hdmi:Waveshare 4in HDMI 480x800 resistive touch, custom:Custom (use fields below)]
@@ -25,7 +25,7 @@ custom_t = 5;
 custom_aw = 64;
 // Custom display: active height
 custom_ah = 120;
-// Custom display: active-area centre offset from outline centre, +down (FPC end usually has the wider border)
+// Custom display: active-area center offset from outline center, +down (FPC end usually has the wider border)
 custom_ay = -3;
 // Clearance around the display outline in its pocket
 fit_clear = 0.25;
@@ -53,7 +53,7 @@ frame_corner_r = 0.8;
 aperture_r = 0.3;
 // Minimum material behind the display pocket
 back_skin = 1.2;
-// Display vertical position: offset of display centre from the centre of its region, +down
+// Display vertical position: offset of display center from the center of its region, +down
 display_y = 0;
 // Standard Framework tile rows kept on a full-face cover (stock 2.7 mm recess + clip windows)
 tile_rows_top = 0;
@@ -164,7 +164,7 @@ c625_fan_post_below_glass = 5.0;
 c625_tiles = false;
 // Ribbon slots through the cover's top edge (0.1–0.3 mm FPC ribbons usually pass without them)
 c625_ribbon_slot = false;
-// Ribbon channels: [centre from the cover's left edge, width]. HDMI, USB-C (port centres measured)
+// Ribbon channels: [center from the cover's left edge, width]. HDMI, USB-C (port centers measured)
 c625_ribbons = [[48.4, 50.2]];   // one symmetric channel (u 23.3–73.5) covering both the USB-C (41.65) and HDMI (63.45) ribbons
 // Ribbon channel / slot depth, from the back plane
 c625_ribbon_z = 3.5;
@@ -199,7 +199,7 @@ ffc_w = 18;     // ribbon width (20-pin 0.5 mm FFC ≈ 17 mm)
 frame_vents = false;
 vent_slot_w = 2.0;
 vent_slot_pitch = 4.0;
-// Vented test tile: slots through the tile (keeps front airflow with solid neighbours)
+// Vented test tile: slots through the tile (keeps front airflow with solid neighbors)
 tile_vents = false;
 
 /* [Flush] */
@@ -219,13 +219,13 @@ display2_rotate = false;
 rack_x = 0;
 // Panel thickness (wood/print, min 1 mm). Rack panels have depth behind them, so the display may protrude.
 rack_t = 6;
-// Build: wood centre + ear plates (Z1-friendly), or one-piece print (needs a ≥ 256 mm bed)
+// Build: wood center + ear plates (Z1-friendly), or one-piece print (needs a ≥ 256 mm bed)
 rack_build = "wood"; // [wood, print, snap]
 // Ear plates screw into a rabbet on the front or the back of the wood
 rack_ears = "front"; // [front, back]
 // Panel width: DeskPi's own panels are 250 mm (EIA nominal 254)
 rack_panel_w = 250;
-// Wood centre width (Z1: ≤ ~196)
+// Wood center width (Z1: ≤ ~196)
 rack_wood_w = 196;
 rack_rab = 10;
 rack_ear_t = 2.0;
@@ -266,16 +266,16 @@ $fn = 32;
 // [w, h, t, aw, ah, ay,  r, gt, bw, bh, bx, by]   (portrait; mm)
 //   w × h   outline that the pocket must clear (glass, or PCB incl. mounting ears where they stick out)
 //   t       total depth (glass + board + components; connectors pointing sideways not included)
-//   aw × ah active area, ay = its centre offset from the outline centre (+down; FPC/cable end is "down")
+//   aw × ah active area, ay = its center offset from the outline center (+down; FPC/cable end is "down")
 //   r       outline corner radius · gt = glass/panel thickness (first pocket step)
 //   bw × bh board footprint behind the glass (second, deeper pocket step); 0 = same as the outline
-//   bx, by  board centre offset from the outline centre (+right, +down)
+//   bx, by  board center offset from the outline center (+right, +down)
 // Values from vendor dimension drawings (waveshare.com product pages, 2026-11-19) unless marked VERIFY.
 function disp_raw(id) =
-    id == "ws55amoled"   ? [74.76, 140.40, 4.8, 68.70, 121.76, 0.0,   4.0, 1.6, 70, 134] :        // meta: tech=oled touch=yes if=hdmi   (drawing: R4, active centred; 11 mm with HDMI holder)
+    id == "ws55amoled"   ? [74.76, 140.40, 4.8, 68.70, 121.76, 0.0,   4.0, 1.6, 70, 134] :        // meta: tech=oled touch=yes if=hdmi   (drawing: R4, active centered; 11 mm with HDMI holder)
     id == "ws625"        ? [74.70, 159.18, 12.0, 66.60, 144.18, 0.0,  5.85, 3.46, 55.7, 50, 0.0, -7.7] :   // meta: tech=lcd touch=yes if=hdmi   (drawing: R5.85, glass 3.46, total 12.00; board 55.7 wide from the rear photo, length under the strap ≈50 VERIFY; ports end = top)
     id == "bar686"       ? [66.70, 181.00, 6.6, 60.22, 160.59, -2.0,  0.5, 6.6, 0, 0] :        // meta: tech=lcd touch=yes if=hdmi   (bare panel; t VERIFY)
-    id == "ws79"         ? [69.80, 207.78, 9.8, 60.40, 191.08, 0.0,   1.0, 7.8, 67, 125, 0, -11.4] :     // meta: tech=lcd touch=yes if=hdmi   (drawing: 207.78×69.80, active 191.08×60.40 centred; 7.8 panel, 9.8 with PCB)
+    id == "ws79"         ? [69.80, 207.78, 9.8, 60.40, 191.08, 0.0,   1.0, 7.8, 67, 125, 0, -11.4] :     // meta: tech=lcd touch=yes if=hdmi   (drawing: 207.78×69.80, active 191.08×60.40 centered; 7.8 panel, 9.8 with PCB)
     id == "ws7c"         ? [124.27, 164.90, 8.0, 85.92, 154.21, 0.0,  3.0, 8.0, 0, 0] :        // meta: tech=lcd touch=yes if=hdmi   (drawing: 164.90 × 124.27 incl. mounting ears, 106.96 body)
     id == "ws5h"         ? [89.48, 121.00, 9.0, 64.80, 108.00, 0.0,   3.0, 9.0, 0, 0] :        // meta: tech=lcd touch=yes if=hdmi   (drawing: 121.00 × 89.48 incl. ears, 115 × 84 body)
     id == "amoled55bare" ? [70.80, 128.00, 1.2, 68.00, 121.00, -2.0,  1.0, 1.2, 0, 0] :        // meta: tech=oled touch=no if=bare   (active VERIFY)
@@ -317,8 +317,8 @@ function disp_ports(id) =
     id == "ws5h"       ? [["L", 66, 16, 6.5, 20, "HDMI"], ["L", 37, 8, 3, 12, "touch µUSB"], ["L", 22, 7, 5, 14, "audio"]] :
     id == "ws35hdmi"   ? [["L", 32, 16, 6.5, 20, "HDMI"], ["L", 48, 7, 5, 14, "audio"], ["L", 62, 8, 3, 12, "power µUSB"]] :
     id == "ws4hdmi"    ? [["T", 45, 16, 6.5, 20, "HDMI"], ["T", 24, 8, 3, 12, "power µUSB"]] :
-    // ws625 from the rear photo (scaled to the 159.18 × 74.70 glass): USB-C 8.8 wide centred 30.6, HDMI-A 15.6 wide
-    // centred 52.4 from the glass's left edge (portrait, ports up); openings 45.1 mm below the glass top
+    // ws625 from the rear photo (scaled to the 159.18 × 74.70 glass): USB-C 8.8 wide centered 30.6, HDMI-A 15.6 wide
+    // centered 52.4 from the glass's left edge (portrait, ports up); openings 45.1 mm below the glass top
     id == "ws625"      ? [["T", 52.4, 15.6, 6.1, 20, "HDMI"], ["T", 30.6, 8.9, 3.3, 12, "touch USB-C"]] :
     [];
 // effective [plug length, height] per connector type and port_mode
@@ -342,7 +342,7 @@ function disp_cy() = (region_y0() + region_y1()) / 2 + display_y;
 FIELD_X0 = cover_w / 2 - 1.5 * pitch;
 FIELD_Y0 = 19.75 - pitch / 2;
 FIELD_H  = 7 * pitch;
-// magnet pocket centres (x, y-from-top), measured from the stock cover STL at 0.1 mm (2026-11-30).
+// magnet pocket centers (x, y-from-top), measured from the stock cover STL at 0.1 mm (2026-11-30).
 // The bottom pair is NOT level: left 201.45, right 198.70.
 MAGNETS = [[5.2, 9.8], [91.75, 9.8], [5.2, 62.75], [91.75, 62.75],
            [5.2, 119.95], [91.75, 119.95], [5.2, 201.45], [91.75, 198.7]];
@@ -388,10 +388,10 @@ module at(x, y, z = 0) translate([x, -y, z]) children();
 // Stepped pocket, all cut from ONE body (the lip is integral, never a separate ring):
 //   no lip : [ back skin | glass pocket (open to the front, chamfered edge) ]
 //   lip    : [ glass pocket (open to the back) | lip with aperture (chamfered) ]
-// Origin: centre of the display outline, z = front face of the panel.
-// rounded rectangle centred on the origin, from z0 up by h
+// Origin: center of the display outline, z = front face of the panel.
+// rounded rectangle centered on the origin, from z0 up by h
 module rbox(w, h, z0, hh, r) translate([-w / 2, -h / 2, z0]) rrect(w, h, hh, max(0.05, min(r, w / 2 - 0.01, h / 2 - 0.01)));
-// keep-out for each port + its plug zone, behind the glass (z_top = underside of the glass), in display-centred coords
+// keep-out for each port + its plug zone, behind the glass (z_top = underside of the glass), in display-centered coords
 module port_keepouts(z_top) for (q = PORTS) {
     sd = q[0]; at = q[1]; w = q[2] + 1; h = q[3] + 0.5; plug = q[4];
     // board edge on that side
@@ -460,7 +460,7 @@ function stack_t() = bezel_lip > 0 ? bezel_lip + DT + (GLASS_FROM_BACK ? back_fo
 function cover_T() = max(cover_t_min, stack_t());
 module cover() {
     T = cover_T();
-    cy = disp_cy();                                     // display centre from top
+    cy = disp_cy();                                     // display center from top
     pocket_d = DT + glass_recess;
     difference() {
         // body with chamfered front edge
@@ -535,7 +535,7 @@ C625_GROOVE_Z = 4.5;
 C625_FIELD_Z = 2.8;                                 // field relief: behind every stock web/relief (webs 1.8, clip notches ≤ 2.7)
 C625_DISP_Z = 2.0;                                  // deepest display part may come back to here (stock webs 1.8 + 0.2)
 // magnet pockets [u0, u1, v0, v1], floor at z 2.4 (stock). The bottom pair is not level.
-// Left/right are exact mirrors about the cover centre (measured left 2.4–7.8, right 89.0–94.3); only v differs.
+// Left/right are exact mirrors about the cover center (measured left 2.4–7.8, right 89.0–94.3); only v differs.
 C625_POCKETS = [[2.4, 7.8, 5.25, 14.25], [89.0, 94.4, 5.25, 14.25], [2.4, 7.8, 58.35, 67.05], [89.0, 94.4, 58.35, 67.05],
                 [2.4, 7.8, 115.55, 124.25], [89.0, 94.4, 115.55, 124.25], [2.4, 7.8, 194.15, 203.15], [89.0, 94.4, 194.15, 203.15]];
 // (stock bottom pair: left 196.95–205.85, right 194.15–203.15; both set to the right one so the sides match —
@@ -543,7 +543,7 @@ C625_POCKETS = [[2.4, 7.8, 5.25, 14.25], [89.0, 94.4, 5.25, 14.25], [2.4, 7.8, 5
 C625_ROUND_U = [6.0, 90.8];                         // round-magnet column (inboard of the channel so the hole has a floor)
 C625_PEGS = [5.45, 48.4, 91.35];                    // tapered tabs below the bottom edge
 // Front-fan mounting holes in the chassis plate (Framework case CAD): Ø5.5 in a Ø10 dished recess, plate face z 1.0
-// The fan grille is centred 0.85 mm RIGHT of the cover centre in Framework's CAD (holes u 13.5 / 85.0, centre 49.25),
+// The fan grille is centered 0.85 mm RIGHT of the cover center in Framework's CAD (holes u 13.5 / 85.0, center 49.25),
 // so the pilots follow the real holes, but both posts are the same mirrored shape: from the channel to
 // C625_FAN_POST_U from each side edge (left wall 3.5 mm round the pilot, right 5.2 mm).
 // Pilots are mirrored at 12.65 from each side edge: ≤ 0.85 mm from each CAD hole (13.5 / 85.0), and an M3 passes the
@@ -651,7 +651,7 @@ module fw625_cover_body() {
     mu0 = gx + W625_INSET[0] - c625_module_clear; mu1 = gx + W625[0] - W625_INSET[1] + c625_module_clear;
     mv0 = gy0 + W625_INSET[2] - c625_module_clear; mv1 = gy1 - W625_INSET[3] + c625_module_clear;
     round = c625_magnets == "round3x1" || c625_magnets == "round3x2";
-    // 10 × 5 × 2 blocks: centred on the stock magnet, face at its face plane (z 1.3). The stock magnet already spans
+    // 10 × 5 × 2 blocks: centered on the stock magnet, face at its face plane (z 1.3). The stock magnet already spans
     // the chassis channel here, so nothing of the chassis is above z 1.0 under it (checked on the case CAD).
     rect10 = c625_magnets == "block10x5x2";
     function c625_r10(p, m) = let(cu = (p[0] + p[1]) / 2, cv = (p[2] + p[3]) / 2) [cu - 2.8 - m, cu + 2.8 + m, cv - 5.3 - m, cv + 5.3 + m];
@@ -773,7 +773,7 @@ module fw625_cover_body() {
         // vents in the lower 6 mm zone
         if (c625_vents && c625_step && !c625_tiles) {
             v0 = ys1 + 3; v1 = 203.5;
-            if (v1 - v0 > 6) for (k = [-7 : 7]) let(u = C625_W / 2 + 5 * k) span(u - 1.25, u + 1.25, v0, v1, -1, T + 2, 1.24);   // centred
+            if (v1 - v0 > 6) for (k = [-7 : 7]) let(u = C625_W / 2 + 5 * k) span(u - 1.25, u + 1.25, v0, v1, -1, T + 2, 1.24);   // centered
         }
     }
 }
@@ -885,7 +885,7 @@ module fw625_cover() {
 // Hole pattern 71.5 mm (= the cover's pilots, 12.65 / 84.15 × 25.2 / 96.7). Print flat, rim up.
 fan_blank_hole_pitch = 71.5;
 fan_blank_hole_d = 3.4;
-// Covers the front grille: its openings reach ±40 mm from the fan centre (Framework case CAD), ~2.5 mm past the
+// Covers the front grille: its openings reach ±40 mm from the fan center (Framework case CAD), ~2.5 mm past the
 // screw holes. 81 overlaps them by ~0.5 mm all round; 80 (a fan's size) if the bay is tight.
 fan_blank_size = 81;
 fan_blank_t = [0.6, 2.0];     // middle (3 × 0.2 mm layers), rim
@@ -977,7 +977,7 @@ module tile_module(nc = cols, nr = rows) {
             at(0, mh) edged_slab(mw, mh, T, frame_corner_r, min(front_chamfer, T / 2));
             at(mw / 2, mh / 2, T) display_cutters(T);
             if (frame_vents) vents_around(mw / 2, mh / 2, DW + 2 * fit_clear, DH + 2 * fit_clear, 0, 0, mw, mh, T);
-            // FPC exit: through the centre window of the lowest covered cell
+            // FPC exit: through the center window of the lowest covered cell
             at(mw / 2 - min(window - 2, DW) / 2, mh - pitch / 2 + (window - 2) / 2, -1)
                 cube([min(window - 2, DW), window - 2, T + 1 - DT - glass_recess + 0.01]);
         }
@@ -1001,7 +1001,7 @@ module vent_area(x, y, w, h, T) {
                 rrect(vent_slot_w, sl, T + 2, vent_slot_w / 2 - 0.01);
     }
 }
-// above + below a display of outline (dw, dh) centred at (cx, cy) inside a frame (fx, fy, fw, fh)
+// above + below a display of outline (dw, dh) centered at (cx, cy) inside a frame (fx, fy, fw, fh)
 module vents_around(cx, cy, dw, dh, fx, fy, fw, fh, T) {
     vent_area(fx + 1.5, fy + 1.5, fw - 3, cy - dh / 2 - 1.5 - (fy + 1.5), T);
     vent_area(fx + 1.5, cy + dh / 2 + 1.5, fw - 3, fy + fh - 1.5 - (cy + dh / 2 + 1.5), T);
@@ -1027,14 +1027,14 @@ module cover_test() {
 }
 
 // ------------------------------------------------------------------ 10-inch rack panel
-// DeskPi panels are 250 mm wide (EIA 10" nominal is 254); hole centres 236.525
+// DeskPi panels are 250 mm wide (EIA 10" nominal is 254); hole centers 236.525
 RACK_W = rack_panel_w; RACK_CC = 236.525; RACK_U = 44.45; RACK_GAP = 0.79;
 RACK_HOLES = [6.35, 22.225, 38.1];      // EIA positions within each U
 RACK_SLOT = [8.0, 5.5];                 // DeskPi rails are tapped #10-32: 5.5 mm wide slots
 function rack_H() = rack_u * RACK_U - RACK_GAP;
 function dims2(id, r) = let(d = disp_raw(id)) r ? [d[1], d[0], d[2], d[4], d[3], 0, d[6], d[7], d[9], d[8]] : d;
 function rack_area_w() = rack_build != "wood" ? 208 : rack_wood_w - 2 * (rack_ears == "front" ? rack_rab : 0) - 6;
-// display centres (x from the panel's left, y from its top) and their dims
+// display centers (x from the panel's left, y from its top) and their dims
 function rack_displays() =
     let(W = rack_area_w(), x0 = (RACK_W - W) / 2, H = rack_H())
     rack_count == 2

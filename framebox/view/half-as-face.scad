@@ -1,6 +1,6 @@
 // A stack half used as one face of a single box, in place of a plate. `face` picks which: front, top, back or bottom.
 // It snaps on like a plate, but it is 1 mm thinner, so it sits 1 mm below the box face, framed by the neighbouring
-// plates' mitres.
+// plates' miters.
 include <../framebox.scad>
 part = "none";
 face = "front"; // [front, top, back, bottom]
