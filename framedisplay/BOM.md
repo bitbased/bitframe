@@ -17,14 +17,13 @@ Prices are approximate. Links were last checked in November 2026, and the displa
 
 ## Cables
 
-The cables run flat, so nothing round shows at the front.
+Both cables are flat ribbons that run together from the rear ports, along the side of the case, to the top of the cover, so nothing round shows at the front.
 
 | Part | Qty | Link | Price | Notes |
 |---|---|---|---|---|
 | HDMI FPC ribbon, 20-pin, 80 cm | 1 | [Amazon B0C36M73LJ](https://www.amazon.com/dp/B0C36M73LJ) | ~$10–15 | Video, from a rear HDMI port along the side of the case. Rated 1080p60, plenty for 720 × 1560 at 60 Hz. |
 | HDMI FPC adapter ends (straight HDMI-A) | 1 set | [Amazon B01787QIR6](https://www.amazon.com/dp/B01787QIR6) | ~$10 | Ends for the ribbon above: one into the computer, one into the display |
-| USB Type-E (internal header) to USB-C female adapter | 1 | [Amazon B0D2HGMJQG](https://www.amazon.com/dp/B0D2HGMJQG) (30 cm) or [B09M8J7CNW](https://www.amazon.com/dp/B09M8J7CNW) (compact) | ~$10 | Touch and power. Plugs into one of the mainboard's two internal Type-E headers, which normally feed a front expansion-card slot. |
-| USB-C to USB-C flat FPC ribbon, straight | 1 | [search](https://www.amazon.com/s?k=usb+c+fpc+flat+ribbon+cable+straight) | ~$10 | From the adapter, through the front fan grille, to the display's USB-C. Must carry data, not just power. |
+| USB-A to USB-C flat FPC ribbon, 80 cm | 1 | [search](https://www.amazon.com/s?k=usb+a+to+usb+c+fpc+flat+ribbon+cable+80cm) | ~$10–15 | Touch and power, from a rear USB-A port to the display's USB-C. Same length as the HDMI ribbon, and it runs beside it along the side of the case. Must carry data, not just power. |
 
 ## Optional
 
