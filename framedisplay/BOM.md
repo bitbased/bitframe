@@ -1,12 +1,12 @@
 # framedisplay: bill of materials
 
-Prices are approximate and links were last checked in November 2026. Check stock and the listing title before ordering.
+Prices are approximate. Links were last checked in November 2026, and the display price in December 2026. Check stock and the listing title before ordering.
 
 ## Display
 
 | Part | Qty | Link | Price | Notes |
 |---|---|---|---|---|
-| Waveshare 6.25" 720 × 1560 HDMI LCD, optically bonded, capacitive touch | 1 | [Amazon B0CW35VK1B](https://www.amazon.com/dp/B0CW35VK1B) · [Waveshare](https://www.waveshare.com/6.25inch-720x1560-lcd.htm) | ~$66 | Get the **HDMI** version. B0DKT6ZL5P and B0H6L7PMTQ are the DSI version, which won't work. |
+| Waveshare 6.25" 720 × 1560 HDMI LCD, optically bonded, capacitive touch | 1 | [Amazon B0CW35VK1B](https://www.amazon.com/dp/B0CW35VK1B) · [Waveshare](https://www.waveshare.com/6.25inch-720x1560-lcd.htm) | $83.99 (Amazon, Dec 2026) | Get the **HDMI** version. B0DKT6ZL5P and B0H6L7PMTQ are the DSI version, which won't work. |
 
 ## Hardware
 
