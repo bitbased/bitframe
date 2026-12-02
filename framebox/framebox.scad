@@ -1,6 +1,9 @@
 // framebox — a snap-together storage box for Framework Desktop tiles: a core (or two side walls) and identical
 // snap-on plates. Part of bitframe. CC0 1.0 (public domain).
 //
+// VERSION 0.1.1 (semver). Parts with the same MINOR version fit together; a minor bump changes how they snap or
+//         register, so reprint every part. A patch bump keeps them compatible.
+//
 // CORE    The bottom and two side walls, open at the front, top and back. Prints upright, no supports.
 // SIDES   Or a 6-piece build (build = "sides"): two identical side walls + four plates (the bottom is a plate too).
 //         Ribs on the plates' insides drop into grooves in the walls' edges, so loose walls can't lean out.
@@ -294,6 +297,8 @@ module demo() {
     translate([0, 0, 18]) at_top() { color("#cfd8dc") plate(); tiles_on(1); }
 }
 
+FRAMEBOX_VERSION = "0.1.1";
+echo(str("framebox ", FRAMEBOX_VERSION));
 echo(str("SIZE ", units, "-wide: ", W, " x ", P, " x ", P, " mm; inside ", W - 2 * side_wall, " x ", P - 2 * T, " x ", P - 2 * T));
 if (part == "core") core();
 else if (part == "side") rotate([0, -90, 0]) translate([0, -T, -T]) side_wall();   // outer face down

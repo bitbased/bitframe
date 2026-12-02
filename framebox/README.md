@@ -6,6 +6,12 @@ A snap-together storage box for Framework Desktop tiles and expansion cards. The
 
 Each triple box is **99 × 44 × 44 mm**, so boxes sit side by side on a 100 mm grid.
 
+**Version 0.1.1.** framebox uses [semantic versioning](https://semver.org/):
+- **Minor** (0.**2**.0): how the parts snap or register together changed. Parts from different minor versions may not fit, so reprint them all.
+- **Patch** (0.1.**2**): fixes and additions that still fit parts from the same minor version.
+
+The version is at the top of `framebox.scad` (`FRAMEBOX_VERSION`), and OpenSCAD prints it in the console.
+
 ## Files
 
 - `framebox.scad`: the whole design. Open it in OpenSCAD and use Window → Customizer.
