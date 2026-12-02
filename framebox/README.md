@@ -12,6 +12,15 @@ Each triple box is **99 × 44 × 44 mm**, so boxes sit side by side on a 100 mm 
 
 The version is at the top of `framebox.scad` (`FRAMEBOX_VERSION`), and OpenSCAD prints it in the console.
 
+Each version is tagged `framebox-vX.Y.Z`, and its STLs are attached to the matching [GitHub release](https://github.com/bitbased/bitframe/releases). To make one, bump the version in `framebox.scad` and here, re-export the STLs into `stl/`, commit, then:
+
+```sh
+v=0.1.2
+git tag -a framebox-v$v -m "framebox $v" && git push origin framebox-v$v
+mkdir -p /tmp/framebox-$v && for f in framebox/stl/*.stl; do cp "$f" /tmp/framebox-$v/$(basename "$f" .stl | sed "s/^framebox-/framebox-$v-/").stl; done
+gh release create framebox-v$v --title "framebox $v" --notes "..." /tmp/framebox-$v/*.stl
+```
+
 ## Files
 
 - `framebox.scad`: the whole design. Open it in OpenSCAD and use Window → Customizer.
