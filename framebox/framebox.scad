@@ -1,7 +1,7 @@
 // framebox — a snap-together storage box for Framework Desktop tiles: a core (or two side walls) and identical
 // snap-on plates. Part of bitframe. CC0 1.0 (public domain).
 //
-// VERSION 0.1.1 (semver). Parts with the same MINOR version fit together; a minor bump changes how they snap or
+// VERSION 0.1.2 (semver). Parts with the same MINOR version fit together; a minor bump changes how they snap or
 //         register, so reprint every part. A patch bump keeps them compatible.
 //
 // CORE    The bottom and two side walls, open at the front, top and back. Prints upright, no supports.
@@ -51,13 +51,13 @@ stack_snap = true;
 // The stack half's panel (where two stacked boxes meet, back to back)
 stack_web = 1.2;
 // Alignment sockets on the joint face of each end block: a 3 × 2 round magnet (or a 3 mm pin) bridges two halves
-// Press fit: FDM prints small holes ~0.1–0.15 mm under size, so 3.05 grips a 3 mm magnet. Print magnet_test first
-// to pick the size for your printer. 3.25 = a loose fit for glue.
-stack_pin_d = 3.05;
+// 3.25: a snug fit. Printed holes come out under size, so a 3 mm magnet pushes in by hand and grips; add a drop of
+// superglue if one is loose. Smaller sizes press-fit harder (see magnet_test).
+stack_pin_d = 3.25;
 stack_pin_depth = 2.1;   // a 3 × 2 magnet sits flush (1.1 mm floor under it)
 stack_pin_lead = 0.3;    // 45° chamfer at the socket mouth: clears elephant's foot and starts the magnet straight
 // Sizes on the magnet_test strip (print it joint-face down, like the stack half)
-magnet_test_d = [2.95, 3.0, 3.05, 3.1, 3.15, 3.25];
+magnet_test_d = [3.05, 3.1, 3.15, 3.2, 3.25, 3.3];
 stack_pin_off = 8;   // from the center line, front and back
 // Preview only: space between the stacked boxes (0 = assembled; their front plates touch)
 stack_gap = 0;
@@ -297,7 +297,7 @@ module demo() {
     translate([0, 0, 18]) at_top() { color("#cfd8dc") plate(); tiles_on(1); }
 }
 
-FRAMEBOX_VERSION = "0.1.1";
+FRAMEBOX_VERSION = "0.1.2";
 echo(str("framebox ", FRAMEBOX_VERSION));
 echo(str("SIZE ", units, "-wide: ", W, " x ", P, " x ", P, " mm; inside ", W - 2 * side_wall, " x ", P - 2 * T, " x ", P - 2 * T));
 if (part == "core") core();

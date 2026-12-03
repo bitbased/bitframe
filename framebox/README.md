@@ -8,7 +8,7 @@ A snap-together storage box for Framework Desktop tiles and expansion cards. The
 
 Each triple box is **99 × 44 × 44 mm**, so boxes sit side by side on a 100 mm grid.
 
-**Version 0.1.1.** framebox uses [semantic versioning](https://semver.org/):
+**Version 0.1.2.** framebox uses [semantic versioning](https://semver.org/):
 - **Minor** (0.**2**.0): how the parts snap or register together changed. Parts from different minor versions may not fit, so reprint them all.
 - **Patch** (0.1.**2**): fixes and additions that still fit parts from the same minor version.
 
@@ -31,7 +31,7 @@ gh release create framebox-v$v --title "framebox $v" --notes "..." /tmp/framebox
   - `framebox-side` and `framebox-side-tile`: loose side walls for the 6-piece build (print two per box, blank or with a tile, as you like);
   - `framebox-plate-triple-tiles` and `framebox-plate-triple-plain`: the faces;
   - `framebox-stack-half`: the top or bottom of a box in a stack;
-  - `framebox-magnet-test`: a strip for checking the magnet press fit.
+  - `framebox-magnet-test`: a strip for trying tighter magnet sockets (optional).
 - `view/`: preview scenes (open them in OpenSCAD).
 
 ## Two builds
@@ -61,8 +61,8 @@ Boxes stack into a **3 × 3** (three boxes, a 9-tile front) with **stack halves*
 ![one stack join, pulled apart](../docs/images/framebox-stack-join.png)
 
 - **Shape:** 3.2 mm thick (a plate minus 1 mm) and flat at the joint. A 1.2 mm panel (`stack_web`) spans the box. A 5.8 mm block at each end carries that end's snap tabs and ribs. A strip along the front and back backs the plates' miters up to their tips.
-- **Magnets:** four Ø3.05 × 2.1 mm sockets on each half's joint face take **3 × 2 mm round magnets**, pressed in flush. When one half is turned over to meet another, the sockets line up and the magnets meet face to face. Set every magnet with the same pole facing out, and the turned-over half will meet opposite poles. Use a vise or a flat block to press them in; they chip if hammered.
-- **Magnet fit:** small printed holes come out slightly undersize, which is what makes 3.05 grip. Print `framebox-magnet-test` first (sockets 2.95–3.25, labeled). Set `stack_pin_d` to the tightest size that still seats flush. 3.25 is a loose fit for glue.
+- **Magnets:** four Ø3.25 × 2.1 mm sockets on each half's joint face take **3 × 2 mm round magnets**, pushed in flush. When one half is turned over to meet another, the sockets line up and the magnets meet face to face. Set every magnet with the same pole facing out, and the turned-over half will meet opposite poles. Push them in with your thumb or a flat block; they chip if hammered.
+- **Magnet fit:** printed holes come out undersize, so the Ø3.25 sockets are a snug fit: the magnets push in by hand and grip. If one is loose, add a drop of superglue. For a tighter press fit, print `framebox-magnet-test` (sockets 3.05–3.30, labeled) and set `stack_pin_d` to the size you want. Tighter sizes may need a lot of force.
 - **Snap or rest:** `stack_snap = false` drops the hooks, so the tabs only locate and a box lifts off freely.
 - **As a face:** a stack half also works in place of any plate on a single box. It sits 1 mm back, framed by the neighbouring plates' miters, and its magnets can hold the box to steel.
 
